@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 {
+            text-align: center;
+        }
+
+        #id1 {
+            height: 100px;
+            width: 100px;
+            background-color: black;
+            border: 2px solid red;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #id2 {
+            height: 50px;
+            width: 100px;
+            background-color: black;
+            border: 2px solid red;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #id3 {
+            margin: 10px;
+            border: 2px solid black;
+            width: 250px;
+        }
+
+        #id3 input,
+        button {
+            margin: 5px;
+        }
+
+        #myVideo {
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Event litsener</h1>
+    <p>Mouse events-</p>
+    <p id="id1">I'm Ishwari</p>
+    <p>Keyboard events-</p>
+    <input type="text" placeholder="enter text" id="id2">
+    <p>Form events-</p>
+    <form id="id3">
+        <label for="name">Name-</label>
+        <input type="text" id="name1" placeholder="Enter your name-">
+        <br>
+        <label for="email">email-</label>
+        <input type="text" id="mail" placeholder="Enter your mail-">
+        <br>
+        <button>Submit</button>
+    </form>
+
+    <video id="myVideo" width="300" controls>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    <script>
+        let info = document.getElementById("id1");
+        console.log(info)
+        info.addEventListener("click", () => info.innerText = "I'm smart!");
+        info.addEventListener("dblclick", () => info.style.backgroundColor = "red")
+        info.addEventListener("mouseover", () => info.innerHTML = "I'm kind")
+        info.addEventListener("mouseout", () => info.innerHTML = "I'm beautiful")
+        info.addEventListener("mousedown", () => info.innerHTML = "I'm childishh..")
+        info.addEventListener("mouseup ", () => info.innerHTML = "I'm cute")
+        info.addEventListener("mousemove ", () => console.log("Moving mouse"))
+        let key = document.getElementById("id2");
+        key.addEventListener("keydown", (e) => console.log("Key down:", e.key));
+        key.addEventListener("keyup", (e) => console.log("Key up:", e.key));
+        let form = document.getElementById("id3");
+        let nameInput = document.getElementById("name1");
+        let mailInput = document.getElementById("mail");
+        // Submit 
+        // form.addEventListener("submit", (e) => {
+        //     e.preventDefault();
+        //     alert("Form submitted with: " + nameInput.value + " and " + mailInput.value);
+        // }); 
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            form.innerHTML = "Form subitted with-" + nameInput.value + " & " + mailInput.value
+        });
+        // Input change 
+        nameInput.addEventListener("input", () => nameInput.style.backgroundColor = "red");
+        mailInput.addEventListener("input", () => mailInput.style.color = "blue");
+        // Focus 
+        nameInput.addEventListener("focus", () => console.log("text-enterd"));
+        // Blur 
+        //nameInput.addEventListener("blur", () => nameInput.style.backgroundColor = ""); 
+        // Load 
+        window.addEventListener("load", () => console.log("Page fully loaded!"));
+        window.addEventListener("resize", () => console.log("Window resized!"));
+        // Scroll 
+        window.addEventListener("scroll", () => console.log("Scrolled!"));
+        let video = document.getElementById("myVideo");
+        video.addEventListener("play", () => alert("Video playing"));
+        video.addEventListener("pause", () => alert("Video paused"));
+        video.addEventListener("ended", () => alert("Video ended"));
+
+    </script>
+</body>
+
+</html>
